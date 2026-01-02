@@ -59,5 +59,4 @@ export default function Counter({ initialCount }) {
     </section>
   );
 };
-
-export default Counter; 
+ 
