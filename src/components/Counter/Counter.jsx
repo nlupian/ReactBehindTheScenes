@@ -37,9 +37,9 @@ export default function Counter({ initialCount }) {
     setCounter((prevCounter) => prevCounter - 1);
   }, []);
 
-  const handleIncrement = function handleIncrement() {
+  const handleIncrement = useCallback(function handleIncrement() {
     setCounter((prevCounter) => prevCounter + 1);
-  }
+  }, [])
 
   return (
     <section className="counter">
