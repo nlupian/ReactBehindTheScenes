@@ -1,5 +1,5 @@
-import { useState, useCallback } from 'react';
-
+import { useState, useCallback, useMemo } from 'react';
+// memo wraps component functions. UseMemo wraps around normal functionst that are executed in components
 import IconButton from '../UI/IconButton.jsx';
 import MinusIcon from '../UI/Icons/MinusIcon.jsx';
 import PlusIcon from '../UI/Icons/PlusIcon.jsx';
@@ -29,7 +29,7 @@ function isPrime(number) {
 
 export default function Counter({ initialCount }) {
   log('<Counter /> rendered', 1);
-  const initialCountIsPrime = isPrime(initialCount);
+  const initialCountIsPrime = useMemo( () => isPrime(initialCount), [initialCount]);
 
   const [counter, setCounter] = useState(initialCount);
 
