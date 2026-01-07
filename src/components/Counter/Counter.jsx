@@ -37,7 +37,7 @@ const Counter = memo(function Counter({ initialCount }) {
   const [counterChanges, setCounterChanges] = useState([{value: initialCount, id: Math.random() * 1000}]);
 
   const currentCounter = counterChanges.reduce(
-    (prevCounter, counterChange) => prevCounter + counterChange,
+    (prevCounter, counterChange) => prevCounter + counterChange.value,
     0
   );
 
